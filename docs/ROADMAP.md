@@ -1,0 +1,29 @@
+# Roadmap
+
+- [x] Inspect original project, tooling and local database.
+- [x] Preserve supplied requirements in MASTER_PROMPT.md.
+- [x] Document architectural boundaries and brand references.
+- [ ] Phase 1: Angular and Laravel installed, MySQL migrations, Sanctum authentication, RBAC, Filament panel, portal layouts. Accept when registration, login and resource authorization tests pass and frontend builds.
+  - [x] Angular, Tailwind 4, Laravel, Sanctum and Filament installed.
+  - [x] Local database migrated; role permissions seeded.
+  - [x] Registration/login/logout, verification and reset endpoints; approval gates.
+  - [x] Portal auth layouts, dashboard and program details using real API.
+  - [x] Initial backend/frontend tests, production build and browser checks.
+  - [ ] Profile updates, full applicant transitions and queued notifications.
+- [ ] Phase 2: Administrative CRUD, versioned curriculum, private library, enrollment, fictional onboarding seeder. Accept when manager can publish and assign without code changes.
+  - [x] Initial Filament resources and protected domain models.
+  - [x] Immutable published curriculum, enrollment authorization and demo seeder.
+  - [ ] Complete publishing workflow, private resource library and instructor scopes.
+- [ ] Phase 3: Student dashboard, assigned learning, course details, workspace, profile. Accept when views use authorized persisted records and support mobile and keyboard access.
+  - [x] Openable lessons, native video playback/resume, private PDF.js viewer and text reader.
+  - [x] Program outline with persisted objectives and learning completion totals.
+  - [ ] Profile editing and full accessibility/E2E acceptance.
+- [ ] Phase 4: Validate and consolidate video intervals, resume playback, document activity, prerequisites. Accept when seeking and duplicate events cannot inflate completion.
+  - [x] Server interval consolidation, separate resume state, ordered sessions, concurrency controls and bounded network-jitter tolerance.
+  - [x] Document focus/visibility activity, scroll requirements and explicit reading confirmation.
+  - [x] Per-lesson thresholds and administrative progress view.
+  - [ ] Prerequisites and production streaming/DRM adapter.
+- [ ] Phase 5: Question bank, immutable attempts, backend grading, retry and time limits. Accept when answer keys never leak and deadlines are enforced server-side.
+- [ ] Phase 6: Configurable eligibility, manual approval, idempotent PDF certificates, QR, public verification, revocation and queued notifications. Accept when full completion and revocation tests pass.
+- [ ] Phase 7: Authorized analytics, student history and audit trail with defined metric calculations.
+- [ ] Phase 8: End-to-end critical flows, security/accessibility review, production build and deployment/admin instructions. No deployment without authorization.

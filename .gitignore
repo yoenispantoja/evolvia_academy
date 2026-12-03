@@ -1,0 +1,19 @@
+/backend/.env
+/backend/vendor/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+*.log
+.env
+/.playwright-cli/
+/output/
+# Local tooling artifacts and database snapshots
+/({tag
+*.sql
+*.sqlite
+*.sqlite3
+*.pem
+*.p12
+*.pfx
+.env.*
+!.env.example

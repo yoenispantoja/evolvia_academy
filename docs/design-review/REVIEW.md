@@ -1,0 +1,40 @@
+﻿# UI/UX implementation review — 2026-12-03
+
+Implemented the supplied professional EdTech brief on the existing portal and administration. The corporate reference project was read only. No paid services, source uploads or speculative product screens were introduced.
+
+## Visual evidence
+
+| Screen | Before | After |
+| --- | --- | --- |
+| Student dashboard | [Before](before/dashboard.png) | [1440px](after/dashboard-1440x900.png), [390px](after/dashboard-390x844.png) |
+| Program | [Before](before/program.png) | [After](after/program-1440x900.png) |
+| Video workspace | [Before](before/workspace-video.png) | [1440px](after/video-1440x900.png), [390px](after/video-390x844.png) |
+| PDF workspace | [Before](before/workspace-pdf.png) | [After](after/pdf-1440x900.png) |
+| Sign in | [Before](before/login.png) | [After](after/login-1440x900.png) |
+| Administration: people | [Before](before/admin-users.png) | [After](after/admin-users-1440x900.png) |
+| Administration: overview | [Before](before/admin-overview.png) | [After](after/admin-overview-1440x900.png) |
+| Administration: form | [Before](before/admin-users-create.png) | [After](after/admin-users-create-390x844.png) |
+
+The dashboard now prioritizes a real next lesson and Continue Learning. Program outlines use flat ordered rows. The workspace provides grouped contents, focus mode, adjacent lessons and discreet activity details. Authentication has inline errors. Administration uses the same tokens, clearer navigation, restrained status badges, compact tables and real operational shortcuts.
+
+## Verification
+
+- Reviewed dashboard, program, video and PDF at 1920x1080, 1440x900, 1366x768, 1024x768, 768x1024 and 390x844: 24 captured states. No page-level horizontal overflow; zero axe violations.
+- Reviewed admin overview, people list and person creation at those six sizes: 18 states, zero axe violations and no page-level horizontal overflow. Tables retain internal scrolling where needed.
+- Sign-in tested at six sizes; registration invalid state checked on mobile with four associated invalid fields. Zero axe violations.
+- Keyboard: skip link, logo, email, password recovery, password, submit and account creation are reachable with visible focus. New lessons receive heading focus. Mobile Contents, PDF navigation and Next lesson were exercised in Chromium.
+- Real video test: focus mode widened the player from 1056px to 1376px at a 1440px viewport. Playback was paused, the page reloaded and playback resumed at 6.008 seconds. The mobile outline opened the three-page PDF and Next lesson opened the text reader, whose reading session became active.
+- Angular build passed; 12 test files / 13 tests passed. Laravel: 25 tests / 131 assertions passed; Pint passed. Filament production assets built successfully.
+- Impeccable static detection returned no findings on the scanned Angular sources. This does not replace rendered testing.
+
+Machine-readable audit evidence: [portal](after/a11y-portal.json), [authentication](after/a11y-auth.json), [administration](after/a11y-admin.json).
+
+## Findings resolved and remaining review
+
+Corrected a named reader region, Filament filter label mismatch and the mobile recent-enrollment table focus target. A rapid automated run reached the existing session rate limit; the interface now offers a readable error and retry. The rate limit was retained.
+
+Axe requires manual video-caption review. The synthetic demonstration clip contains a test pattern and tone, without spoken instruction. Future instructional videos require actual caption assets and any necessary audio description. Native Filament select controls produce contrast-review incompletes around their SVG arrow background; text was visually checked on white surfaces. These are review limits, not a WCAG conformance claim. Screen-reader and cross-browser assistive-technology testing remain necessary before claiming WCAG 2.2 AA.
+
+The redesign preserves server-owned progress and access checks. It does not activate DRM or a streaming provider. Assessments, certificates and profile editing remain separate product work; no placeholder destinations were added.
+
+Validation runtime: use `php` from PATH (D:/xampp/php-8.2.35/php.exe), the same runtime as the local server. An extra check with D:/xampp2/php/php.exe failed because that separate runtime lacks intl; rerunning the complete suite with the configured PHP passed all 25 tests / 131 assertions. No machine-wide PHP configuration was changed.

@@ -1,0 +1,149 @@
+<div class="auth-layout">
+  <section class="auth-context" aria-label="About Evolvia Academy">
+    <h2>Professional learning.<br />Part of your work at Evolvia.</h2>
+    <p>
+      Access your assigned training, work through each lesson and keep your learning record in one
+      place.
+    </p>
+    <ul class="auth-points">
+      <li><app-icon name="book" class="size-5 text-primary" />Programs assigned by your team</li>
+      <li><app-icon name="play" class="size-5 text-primary" />Video and document lessons</li>
+      <li><app-icon name="check" class="size-5 text-primary" />Progress saved as you learn</li>
+    </ul>
+    <p class="auth-context-note">
+      Internal training completion does not confer an official RBT, BCBA or BCaBA credential or a
+      professional license.
+    </p>
+  </section>
+  <section class="auth-form" aria-labelledby="form-title">
+    <h1 id="form-title" class="page-title">{{ title }}</h1>
+    <p class="mt-3 text-muted">
+      {{
+        registering
+          ? 'Register as an applicant. Your team will review your account before assigning training.'
+          : mode === 'forgot-password'
+            ? 'Enter your email address to request a password reset link.'
+            : mode === 'reset-password'
+              ? 'Choose a new password for your account.'
+              : 'Use your Evolvia Academy account to continue learning.'
+      }}
+    </p>
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      [attr.aria-busy]="busy()"
+      class="mt-8 space-y-5"
+      novalidate
+    >
+      @if (registering) {
+        <div>
+          <label for="name" class="field-label">Full name</label
+          ><input
+            id="name"
+            class="field"
+            formControlName="name"
+            autocomplete="name"
+            required
+            [attr.aria-invalid]="invalid('name')"
+            [attr.aria-describedby]="invalid('name') ? 'name-error' : null"
+          />
+          @if (invalid('name')) {
+            <p id="name-error" class="field-error">{{ fieldError('name') }}</p>
+          }
+        </div>
+      }
+      <div>
+        <label for="email" class="field-label">Email address</label
+        ><input
+          id="email"
+          class="field"
+          formControlName="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+          [attr.aria-invalid]="invalid('email')"
+          [attr.aria-describedby]="invalid('email') ? 'email-error' : null"
+        />
+        @if (invalid('email')) {
+          <p id="email-error" class="field-error">{{ fieldError('email') }}</p>
+        }
+      </div>
+      @if (mode !== 'forgot-password') {
+        <div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="password" class="field-label">Password</label>
+            @if (mode === 'login') {
+              <a class="text-link mb-2 text-sm" routerLink="/forgot-password">Forgot password?</a>
+            }
+          </div>
+          <input
+            id="password"
+            class="field"
+            formControlName="password"
+            type="password"
+            [attr.autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
+            [attr.aria-invalid]="invalid('password')"
+            [attr.aria-describedby]="
+              invalid('password') ? 'password-error' : mode !== 'login' ? 'password-help' : null
+            "
+            required
+          />
+          @if (invalid('password')) {
+            <p id="password-error" class="field-error">{{ fieldError('password') }}</p>
+          } @else if (registering || mode === 'reset-password') {
+            <p id="password-help" class="metadata mt-2">
+              At least 12 characters, including letters and numbers.
+            </p>
+          }
+        </div>
+      }
+      @if (registering || mode === 'reset-password') {
+        <div>
+          <label for="confirmation" class="field-label">Confirm password</label
+          ><input
+            id="confirmation"
+            class="field"
+            formControlName="password_confirmation"
+            type="password"
+            autocomplete="new-password"
+            required
+            [attr.aria-invalid]="invalid('password_confirmation')"
+            [attr.aria-describedby]="invalid('password_confirmation') ? 'confirmation-error' : null"
+          />
+          @if (invalid('password_confirmation')) {
+            <p id="confirmation-error" class="field-error">
+              {{ fieldError('password_confirmation') }}
+            </p>
+          }
+        </div>
+      }
+      @if (error()) {
+        <p role="alert" class="feedback-error">{{ error() }}</p>
+      }
+      @if (message()) {
+        <p role="status" class="feedback-success">{{ message() }}</p>
+      }
+      <button class="button-primary w-full" [disabled]="busy()">
+        {{
+          busy()
+            ? 'Please wait...'
+            : registering
+              ? 'Create account'
+              : mode === 'forgot-password'
+                ? 'Send reset link'
+                : mode === 'reset-password'
+                  ? 'Save new password'
+                  : 'Sign in'
+        }}
+      </button>
+    </form>
+    <p class="mt-6 border-t border-line pt-5 text-sm text-muted">
+      @if (mode === 'login') {
+        New to Evolvia Academy? <a class="text-link" routerLink="/register">Create an account</a>
+      } @else {
+        Already have an account? <a class="text-link" routerLink="/login">Sign in</a>
+      }
+    </p>
+  </section>
+</div>

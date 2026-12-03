@@ -1,0 +1,1 @@
+<div class="academy-brand"><img src="{{ asset('assets/logo.png') }}" alt="Evolvia" width="34" height="45"><span><strong>Evolvia <b>Academy</b></strong><small>Administration</small></span></div>

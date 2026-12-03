@@ -1,0 +1,178 @@
+<section class="page-container">
+  <header class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+    <div>
+      <h1 class="page-title">My learning</h1>
+      <p class="mt-3 text-muted">Your assigned training and recorded progress.</p>
+    </div>
+    <p class="metadata">{{ auth.user()?.name }}</p>
+  </header>
+  @if (!eligible()) {
+    <section class="max-w-3xl py-10">
+      <h2 class="section-title">
+        {{
+          !auth.user()?.email_verified
+            ? 'Verify your email address'
+            : 'Your account is under review'
+        }}
+      </h2>
+      <p class="mt-3 text-muted">
+        {{
+          !auth.user()?.email_verified
+            ? 'Open the verification link in your email before accessing training.'
+            : 'Your team will review your account and assign the appropriate training. Contact your manager if your account is suspended.'
+        }}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        @if (!auth.user()?.email_verified) {
+          <button class="button-primary" (click)="verify()">Resend verification email</button>
+        }
+        <button class="button-outline" (click)="refresh()">Refresh account status</button>
+      </div>
+    </section>
+  }
+  @if (notice()) {
+    <p role="status" class="feedback-success my-6">{{ notice() }}</p>
+  }
+  @if (error()) {
+    <div class="feedback-error my-6" role="alert">
+      <p>{{ error() }}</p>
+      <button class="button-outline mt-3" (click)="refresh()">Try again</button>
+    </div>
+  }
+  @if (eligible()) {
+    @if (loading()) {
+      <div role="status" aria-label="Loading assigned training" class="py-10">
+        <span class="sr-only">Loading your training...</span>
+        <div class="skeleton mb-4 h-6 w-2/3"></div>
+        <div class="skeleton h-4 w-1/2"></div>
+      </div>
+    } @else if (current(); as item) {
+      <section class="continue-layout" aria-labelledby="current-program">
+        <div>
+          <h2 id="current-program" class="continue-program">{{ item.program.name }}</h2>
+          <p class="mt-3 max-w-2xl text-sm leading-7 text-muted">{{ item.program.description }}</p>
+          @if (nextLesson(); as lesson) {
+            <div class="mt-7 flex items-start gap-3">
+              <app-icon
+                [name]="lesson.type === 'video' ? 'play' : 'file'"
+                class="mt-1 text-primary"
+              />
+              <div>
+                <p class="text-sm text-muted">
+                  {{
+                    item.learning_progress?.learning_objectives_met
+                      ? 'Review a lesson'
+                      : 'Next lesson'
+                  }}
+                </p>
+                <h3 class="mt-1 text-base">{{ lesson.name }}</h3>
+                <p class="metadata mt-1">
+                  {{
+                    lesson.type === 'video'
+                      ? 'Video'
+                      : lesson.type === 'pdf'
+                        ? 'PDF document'
+                        : 'Reading'
+                  }}
+                  &middot; {{ lesson.estimated_minutes }} min
+                </p>
+              </div>
+            </div>
+            <a
+              class="button-primary mt-6"
+              [routerLink]="['/learning', item.id, 'lessons', lesson.id]"
+              >{{
+                item.learning_progress?.learning_objectives_met
+                  ? 'Review learning'
+                  : 'Continue Learning'
+              }}<app-icon name="arrow" class="size-4" /></a
+            ><a class="button-quiet mt-6 ml-2" [routerLink]="['/learning', item.id]"
+              >Program outline</a
+            >
+          } @else {
+            <a class="button-primary mt-6" [routerLink]="['/learning', item.id]">View program</a>
+          }
+        </div>
+        <aside class="self-center">
+          <h3 class="text-sm">Learning progress</h3>
+          <p class="mt-3 text-3xl font-semibold tabular-nums">
+            {{ item.learning_progress?.percent ?? 0 }}<span class="text-lg">%</span>
+          </p>
+          <progress
+            class="mt-3 h-2 w-full"
+            [value]="item.learning_progress?.percent ?? 0"
+            max="100"
+            aria-label="Current program learning completion"
+          ></progress>
+          <p class="metadata mt-3">
+            {{ item.learning_progress?.completed_required_lessons ?? 0 }} of
+            {{ item.learning_progress?.required_lessons ?? 0 }} required lessons completed.
+          </p>
+          <p class="metadata mt-5">
+            {{
+              item.learning_progress?.learning_objectives_met
+                ? 'Required lessons completed. Assessment and certification requirements are separate.'
+                : 'Complete the remaining lessons to meet the program learning objectives.'
+            }}
+          </p>
+        </aside>
+      </section>
+      @if (otherPrograms().length) {
+        <section class="program-list" aria-labelledby="assigned-title">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="assigned-title" class="section-title">Other assigned programs</h2>
+            <span class="metadata"
+              >{{ otherPrograms().length }}
+              {{ otherPrograms().length === 1 ? 'program' : 'programs' }}</span
+            >
+          </div>
+          @for (e of otherPrograms(); track e.id) {
+            <article class="program-list-row">
+              <div>
+                <h3>
+                  <a
+                    [routerLink]="['/learning', e.id]"
+                    class="hover:text-primary hover:underline"
+                    >{{ e.program.name }}</a
+                  >
+                </h3>
+                <p class="metadata mt-2">
+                  {{ e.program.estimated_minutes }} min &middot; Version {{ e.program.version }}
+                  @if (e.program.is_demo) {
+                    &middot; Demonstration curriculum
+                  }
+                </p>
+              </div>
+              <div class="program-row-progress">
+                <p class="metadata">
+                  {{ e.learning_progress?.completed_required_lessons ?? 0 }} /
+                  {{ e.learning_progress?.required_lessons ?? 0 }} required lessons
+                </p>
+                <progress
+                  class="mt-2 h-1.5 w-full"
+                  [value]="e.learning_progress?.percent ?? 0"
+                  max="100"
+                  [attr.aria-label]="e.program.name + ' learning completion'"
+                ></progress>
+              </div>
+              <a
+                class="button-quiet"
+                [routerLink]="['/learning', e.id]"
+                [attr.aria-label]="'View program: ' + e.program.name"
+                >View program<app-icon name="arrow" class="size-4"
+              /></a>
+            </article>
+          }
+        </section>
+      }
+    } @else {
+      <section class="max-w-2xl py-12">
+        <h2 class="section-title">No training assigned yet</h2>
+        <p class="mt-3 text-muted">
+          Programs assigned by your manager will appear here. Contact your team if you are expecting
+          access to a program.
+        </p>
+      </section>
+    }
+  }
+</section>

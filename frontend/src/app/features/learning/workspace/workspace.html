@@ -1,0 +1,225 @@
+<section class="workspace">
+  <div class="workspace-toolbar">
+    <a
+      [routerLink]="['/learning', enrollment()?.id ?? programId()]"
+      class="text-link inline-flex min-h-11 items-center gap-2 text-sm"
+      ><app-icon name="back" class="size-4" />Program overview</a
+    >
+    <div class="flex items-center gap-3">
+      <span class="metadata hidden sm:block" role="status">{{
+        saving() ? 'Saving activity...' : saved()
+      }}</span
+      ><button
+        class="button-outline lg:hidden"
+        (click)="toggleOutline()"
+        [attr.aria-expanded]="outlineOpen()"
+        aria-controls="program-outline"
+      >
+        <app-icon name="book" class="size-4" />{{
+          outlineOpen() ? 'Hide contents' : 'Contents'
+        }}</button
+      ><button
+        class="button-outline hidden lg:inline-flex"
+        (click)="focusMode.set(!focusMode())"
+        [attr.aria-pressed]="focusMode()"
+      >
+        {{ focusMode() ? 'Show program contents' : 'Focus mode' }}
+      </button>
+    </div>
+  </div>
+  @if (error()) {
+    <div role="alert" class="feedback-error mb-5">
+      <h1 class="text-lg">Unable to open this lesson</h1>
+      <p class="mt-2">{{ error() }}</p>
+      <button class="button-outline mt-3" (click)="retry()">Reopen lesson</button>
+    </div>
+  }
+  @if (loading()) {
+    <div role="status" class="py-10">
+      <span class="sr-only">Opening your lesson...</span>
+      <div class="skeleton mb-5 h-7 w-2/3"></div>
+      <div class="skeleton aspect-video w-full"></div>
+    </div>
+  } @else if (lesson(); as item) {
+    <div class="workspace-grid" [class.focus-mode]="focusMode()">
+      <aside
+        id="program-outline"
+        class="workspace-outline"
+        [class.is-open]="outlineOpen()"
+        [hidden]="focusMode()"
+      >
+        <app-lesson-outline
+          [enrollment]="enrollment()!"
+          [currentLessonId]="item.id"
+          [currentCompleted]="completed()"
+          (selected)="outlineOpen.set(false)"
+        />
+      </aside>
+      <div class="workspace-main">
+        <header class="mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="metadata">
+              Lesson {{ currentIndex() + 1 }} of {{ lessons().length }} &middot;
+              {{
+                item.kind === 'video' ? 'Video' : item.kind === 'pdf' ? 'PDF document' : 'Reading'
+              }}
+            </p>
+            @if (completed()) {
+              <span class="status-text"
+                ><app-icon name="check" class="size-4" />Objective completed</span
+              >
+            }
+          </div>
+          <h1 #lessonTitle tabindex="-1" class="mt-2 text-xl sm:text-2xl">{{ item.name }}</h1>
+        </header>
+        @if (item.kind === 'video') {
+          <video
+            #player
+            [src]="item.media_url"
+            controls
+            controlslist="nodownload noremoteplayback"
+            playsinline
+            preload="metadata"
+            class="workspace-player"
+            (loadedmetadata)="metadata()"
+            (play)="videoState('playing')"
+            (pause)="videoState('paused')"
+            (timeupdate)="tick()"
+            (seeking)="videoState('seeking')"
+            (seeked)="seeked()"
+            (ended)="videoState('paused')"
+            (ratechange)="rate()"
+            (error)="mediaError()"
+          >
+            <p>Your browser does not support this video format.</p>
+          </video>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+            <p>
+              <strong class="font-semibold tabular-nums"
+                >{{ progress()?.video_percent ?? 0 }}% watched</strong
+              ><span class="text-muted"> &middot; {{ item.minimum_video_percent }}% required</span>
+            </p>
+            <span class="metadata"
+              >Resume position {{ format(progress()?.last_position ?? 0) }}</span
+            >
+          </div>
+          <p class="metadata mt-2">
+            Your position is saved as you watch. Skipped sections do not count toward completion.
+          </p>
+          @if (item.content) {
+            <p class="mt-5 max-w-prose whitespace-pre-wrap text-sm leading-7 text-muted">
+              {{ item.content }}
+            </p>
+          }
+        } @else {
+          <div
+            #reader
+            (scroll)="measureScroll()"
+            tabindex="0"
+            role="region"
+            aria-label="Learning document"
+            class="workspace-reader"
+          >
+            @if (item.kind === 'pdf' && item.media_url) {
+              <app-pdf-viewer
+                [url]="item.media_url"
+                (ready)="ready()"
+                (failed)="documentReady.set(false)"
+              />
+            } @else {
+              <article class="reading-article">{{ item.content }}</article>
+              <button
+                type="button"
+                class="button-outline mt-6"
+                (click)="ready()"
+                [disabled]="documentReady()"
+              >
+                {{ documentReady() ? 'Reading session active' : 'Start reading' }}
+              </button>
+            }
+          </div>
+          <div
+            class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5"
+          >
+            <div class="max-w-prose">
+              <p class="text-sm">
+                Read for {{ item.minimum_reading_seconds }} seconds and consult
+                {{ item.minimum_scroll_percent }}% of the document.
+              </p>
+              <p class="metadata mt-1">
+                Confirm your reading when the requirements are met. Activity alone does not measure
+                comprehension.
+              </p>
+            </div>
+            <button
+              class="button-primary"
+              [disabled]="!progress()?.can_confirm_read || saving() || completed()"
+              (click)="confirm()"
+            >
+              {{ completed() ? 'Reading completed' : 'Confirm I have read this' }}
+            </button>
+          </div>
+        }
+        <details class="lesson-details">
+          <summary>
+            Learning activity<span class="metadata font-normal">{{
+              completed() ? 'Objective completed' : 'In progress'
+            }}</span>
+          </summary>
+          @if (progress(); as p) {
+            <dl class="grid grid-cols-2 gap-6 py-3 text-sm sm:grid-cols-3">
+              <div>
+                <dt class="text-muted">
+                  {{ item.kind === 'video' ? 'Unique watch time' : 'Active reading time' }}
+                </dt>
+                <dd class="mt-1 font-semibold tabular-nums">
+                  {{ format(item.kind === 'video' ? p.watched_seconds : p.active_seconds) }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-muted">
+                  {{ item.kind === 'video' ? 'Saved position' : 'Document consulted' }}
+                </dt>
+                <dd class="mt-1 font-semibold tabular-nums">
+                  {{
+                    item.kind === 'video'
+                      ? format(p.last_position)
+                      : p.scroll_percent.toFixed(0) + '%'
+                  }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-muted">Completion</dt>
+                <dd class="mt-1 font-semibold">
+                  {{ completed() ? 'Objective completed' : 'In progress' }}
+                </dd>
+              </div>
+            </dl>
+          }
+        </details>
+        <nav aria-label="Adjacent lessons" class="workspace-pagination">
+          @if (previous(); as entry) {
+            <a
+              class="button-outline"
+              [routerLink]="['/learning', enrollment()?.id, 'lessons', entry.id]"
+              ><app-icon name="back" class="size-4" />Previous lesson</a
+            >
+          } @else {
+            <span></span>
+          }
+          @if (next(); as entry) {
+            <a
+              class="button-primary"
+              [routerLink]="['/learning', enrollment()?.id, 'lessons', entry.id]"
+              >Next lesson<app-icon name="arrow" class="size-4"
+            /></a>
+          } @else {
+            <a class="button-outline" [routerLink]="['/learning', enrollment()?.id ?? programId()]"
+              >Return to program<app-icon name="arrow" class="size-4"
+            /></a>
+          }
+        </nav>
+      </div>
+    </div>
+  }
+</section>

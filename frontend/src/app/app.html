@@ -1,0 +1,43 @@
+<a
+  class="skip-link sr-only z-50 bg-white p-3 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+  href="#main"
+  >Skip to content</a
+>
+<header class="app-header">
+  <div class="app-header-inner">
+    <a routerLink="/dashboard" class="app-brand" aria-label="Evolvia Academy home"
+      ><img
+        ngSrc="assets/logo.png"
+        width="34"
+        height="45"
+        alt="Evolvia"
+        priority
+        class="h-11 w-auto object-contain"
+      /><span class="app-brand-name">Evolvia <strong>Academy</strong></span></a
+    >
+    @if (auth.user(); as user) {
+      <nav aria-label="Main navigation" class="app-navigation">
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="text-primary"
+          class="inline-flex min-h-11 items-center font-semibold"
+          >My learning</a
+        ><span class="hidden text-muted lg:block">{{ user.name }}</span
+        ><button class="button-quiet" (click)="signOut()" [disabled]="signingOut()">
+          <app-icon name="logout" class="size-4" /><span>Sign out</span>
+        </button>
+      </nav>
+    }
+  </div>
+</header>
+@if (appError()) {
+  <p role="alert" class="feedback-error mx-auto my-3 w-full max-w-5xl">{{ appError() }}</p>
+}
+<main id="main" tabindex="-1" class="flex-1 outline-none"><router-outlet /></main>
+@if (!isWorkspace()) {
+  <footer
+    class="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-2 border-t border-line px-5 py-5 text-xs text-muted sm:px-8"
+  >
+    <span>Evolvia ABA Services</span><span>Internal professional training</span>
+  </footer>
+}

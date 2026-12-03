@@ -1,0 +1,58 @@
+# Progress — 2026-12-03
+
+Local access follow-up: at the user's request, simplified passwords for the three existing local review accounts and synchronized the ignored private credentials file. Account approval, verification and roles were preserved. Hash verification succeeded for all three accounts. Registration and password-reset strength requirements remain unchanged. These temporary review credentials are restricted to the local environment.
+
+## Current phase
+
+Learning workspace implemented: clickable lessons, authorized local MP4/WebM playback, persisted resume position, server-validated unique intervals and per-lesson completion thresholds. Added private MP4/WebM/PDF material library, server-side MIME/duration inspection, PDF.js viewer with local worker, text lessons, focused/visible reading time, scroll indicators and explicit reading confirmation. Program details show required learning completion. Filament Learning progress is read-only and permission-gated. New local launcher supports 500 MB uploads without machine-wide PHP changes.
+
+Learning verification: 25 backend tests / 131 assertions and 11 frontend tests passed; backend and frontend builds passed. Real browser checks covered video playback/resume, full video objective completion, PDF rendering and reading confirmation, a successful PDF upload through Filament and the admin progress list. Workspace has no document overflow at 390px. Network-jitter testing led to bounded server-time playback budgets rather than relying solely on each heartbeat's arrival gap. MySQL migration recovery preserved the already-created material table after an initial timestamp-default incompatibility; subsequent migration succeeded.
+
+Resource-protection follow-up: user asked about preventing downloads and redistribution. Current private authorization was explicitly distinguished from DRM: authorized clients can still extract local media/PDF bytes. Recommended evaluating a managed DRM streaming provider (Bunny Stream Enterprise is a candidate) and server-rendered/watermarked document pages. No provider account, cost or production integration has been activated. See LEARNING.md for the implemented boundary and proposed architecture.
+
+Administration redesign: added a compiled Filament 4/Tailwind 4 theme, local corporate logo/fonts, full-width content, compact purple navigation grouped by people and curriculum, distinct Heroicons, role/status badges, useful filters, labeled relationship columns, sectioned forms and a dashboard with real counts and recent assignments. Metrics are gated by existing permissions; instructor accounts cannot view organization statistics. Backend npm dependencies and build are now required for admin styling. Verified desktop and 390px mobile with no document overflow. All seven resource lists and creation screens render successfully. Backend build, Blade compilation and Pint passed; 16 tests / 62 assertions passed.
+
+Login fixes: first-party API routes now explicitly use Laravel web/session/CSRF middleware instead of conditionally starting sessions based on Origin/Referer. Added regressions for missing-origin login and enforced CSRF. Real student login and assigned-program loading succeeded in the browser. During redesign, an incorrect icon enum constant caused application boot errors; replaced it with the valid Heroicon identifier and cleared caches. Admin login and resource pages were verified afterwards.
+
+Foundation, initial curriculum administration, student browsing and the first learning workspace/tracking flow are implemented. The complete LMS remains under development; assessments, certification and production DRM integration are not implemented yet.
+
+## Completed
+
+- Inspected read-only corporate Angular source and visual tokens. Preserved original requirements in MASTER_PROMPT.md and created permanent AGENTS.md.
+- Created MySQL-compatible local database evolvia_academy. Installed Laravel 12.75, Filament 4.17, Sanctum 4 and Spatie permissions 6, compatible with PHP 8.2.35. Twelve migrations have run against local MariaDB.
+- Implemented cookie registration/login/logout, email verification requests, password reset endpoints, role seeding, pending applicant defaults, approval checks and owner-based enrollment authorization.
+- Added program/version/course/module/lesson/enrollment models, migrations and Filament resources. Published hierarchy rejects model writes; draft content remains editable. User policy prevents managers editing privileged staff.
+- Added repeatable fictional onboarding seeder with six modules and local review accounts. Random credentials are private in backend/storage/app/private/local-access.json.
+- Built lazy Angular login, registration, password recovery, dashboard and program details against the real API. Loading, error, empty and approval states are implemented.
+- Replaced Bootstrap with Tailwind 4 at the user's request. Removed Bootstrap, Font Awesome and SCSS screen styles. Added CSS-first tokens, local brand fonts, responsive utility layouts and SVG icons. Filament retains its native Tailwind-based styling.
+- Added architecture, requirements, data model ER, API, business rule, security, testing, deployment and roadmap documentation.
+
+## Verification actually executed
+
+- Backend: php artisan test — 12 passed, 36 assertions. Tests run on isolated in-memory SQLite. Covered safe registration, sessions, suspended login, enrollment isolation, demo idempotency, student admin denial, curriculum immutability and manager role boundaries.
+- Backend: php vendor/bin/pint --test — passed. Migrations show Ran. API routes listed successfully. Composer reported no vulnerability advisories during installation.
+- Frontend: npm test -- --watch=false — 9 passed. npm run build — passed without warnings after Tailwind migration. Initial bundle approximately 286 KB; global production CSS approximately 27 KB.
+- Playwright: inspected desktop login and mobile 390px login; real MySQL demo student login, program list, six-module detail and logout; no horizontal overflow at 390px. Desktop program screenshot saved locally. Corrected logo aspect-ratio warning. Real super-administrator login to Filament succeeded.
+- npm audit --omit=dev reported zero production findings. Full tooling audit still reports 11 findings in Angular CLI transitive dependencies; nonbreaking audit fix did not resolve them. No forced major upgrade performed.
+
+## Running locally
+
+Portal http://localhost:4200 and Filament http://localhost:8000/admin. Laravel and Angular development processes were started for browser verification. Use README.md commands if processes are no longer running.
+
+## Remaining work
+
+Phase 1: profile editing, complete applicant transition service, queued notifications and broader authentication/admin tests. Curriculum: richer publication validation, version cloning, instructor assignment scopes and broader content formats. Learning follow-ups: prerequisites, production DRM/provider integration, protected server-rendered documents and additional scale/accessibility work. Remaining domains: assessments, certification/PDF/QR/revocation, analytics, audit, i18n and full QA. OpenAPI is still pending. No production deployment or compliance claim.
+
+Next recommended task: finish profile and applicant transitions, then build private materials and the learning workspace with server-owned progress. Preserve Tailwind and the current application structure.
+
+## Professional UI/UX redesign — 2026-12-03
+
+Implemented shared Evolvia tokens, redesigned authentication, direct Continue Learning dashboard, flat program outline, wide workspace with mobile contents/focus/previous-next navigation, and restrained Filament administration. Installed project-scoped Impeccable with telemetry disabled; reused Frontend Design and UI/UX Pro Max. See DESIGN_TOOLING.md, DESIGN_SYSTEM.md and design-review/REVIEW.md for versions, decisions and before/after evidence.
+
+Validation: Angular build and 13 tests passed; backend 25 tests / 131 assertions and Pint passed; admin assets built. Browser matrix: 24 portal states, 18 administration states and six login sizes, plus invalid registration and real video resume/mobile document navigation. Remaining caption/native-control/manual accessibility review is recorded explicitly. No production deployment or DRM activation.
+
+The learning workspace and private materials already exist; the older recommendation above to build them is superseded. Next product work remains profile/applicant transitions and the separately scoped academic domains.
+
+## Repository synchronization — 2026-12-03
+
+Initialized the project repository on main and configured origin as https://github.com/yoenispantoja/evolvia_academy.git with explicit user authorization. Initial publication includes application source, migrations, tests, lockfiles, design tooling configuration and review evidence. Environment secrets, local access credentials, private uploads, generated builds, dependencies, caches and database snapshots are excluded. Existing build/test results are recorded in design-review/REVIEW.md; this publication changes repository metadata and ignore rules only.
