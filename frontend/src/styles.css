@@ -874,3 +874,33 @@
     margin-top: 0.75rem;
   }
 }
+/* One shared outer grid for every portal route and its shell. */
+.page-container,
+.workspace,
+.auth-layout,
+.app-header-inner,
+.app-footer {
+  width: 100%;
+  max-width: var(--ev-content-width);
+  margin-inline: auto;
+  padding-inline: var(--ev-page-gutter);
+}
+.page-container,
+.workspace {
+  padding-block: var(--ev-page-space);
+}
+.module-section {
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+@media (max-width: 767px) {
+  :root {
+    --ev-page-space: 1.5rem;
+  }
+  .module-section {
+    padding: 1rem;
+  }
+  .module-section:nth-of-type(even) {
+    padding: 1rem;
+  }
+}

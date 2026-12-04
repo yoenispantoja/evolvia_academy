@@ -42,3 +42,7 @@ WCAG 2.2 AA is the review target. Automated results are evidence, not certificat
 ## Portal refresh variation
 
 User-approved direction on 2026-12-04 adds alternating mint, plum and white portal sections. The warm #e8bc78 continuation button is scoped to the dark current-program panel; primary purple remains the default elsewhere. Dark sections use pale #e1d7ec metadata and mint progress fills with measured contrast. The local learning-together.svg illustration depicts colleagues learning and is decorative (empty alt); headings and course information remain text. Header navigation pairs SVG icons with labels. Password visibility buttons use type=button, aria-controls, descriptive show/hide names and independent pressed states for password/confirmation. They preserve form values and do not submit the form. Keep this visual variation out of native administration and lesson media surfaces unless explicitly requested.
+
+## Shared page grid
+
+All portal routes now use the same 80rem outer container and responsive --ev-page-gutter (20px to 32px), including header, footer, authentication and lesson workspace. --ev-page-space sets the page's vertical padding (32px desktop, 24px mobile). The previous 100rem workspace exception is removed. Internal reading/form widths remain purpose-specific. Alternating module sections use equal padding so their headings align regardless of background color.
