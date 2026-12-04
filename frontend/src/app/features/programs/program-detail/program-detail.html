@@ -5,7 +5,7 @@
   @if (error()) {
     <p role="alert" class="feedback-error mt-6">{{ error() }}</p>
   } @else if (enrollment(); as item) {
-    <header class="mt-5 max-w-4xl">
+    <header class="program-intro mt-5">
       <h1 class="page-title">{{ item.program.name }}</h1>
       <p class="mt-4 max-w-prose leading-7 text-muted">{{ item.program.description }}</p>
       <p class="metadata mt-4">

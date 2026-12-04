@@ -38,3 +38,7 @@ Review at 1920x1080, 1440x900, 1366x768, 1024x768, 768x1024 and 390x844. Below d
 Preserve semantic headings, native links/buttons, skip navigation, aria-current, aria-expanded, form error associations and reduced-motion behavior. Focus the new lesson heading after navigation. Never disable browser zoom or keyboard controls. Animation is limited to brief feedback and respects reduced motion.
 
 WCAG 2.2 AA is the review target. Automated results are evidence, not certification. Real instructional videos require appropriate captions and any required audio description. See design-review/REVIEW.md for checked states and review limits.
+
+## Portal refresh variation
+
+User-approved direction on 2026-12-04 adds alternating mint, plum and white portal sections. The warm #e8bc78 continuation button is scoped to the dark current-program panel; primary purple remains the default elsewhere. Dark sections use pale #e1d7ec metadata and mint progress fills with measured contrast. The local learning-together.svg illustration depicts colleagues learning and is decorative (empty alt); headings and course information remain text. Header navigation pairs SVG icons with labels. Password visibility buttons use type=button, aria-controls, descriptive show/hide names and independent pressed states for password/confirmation. They preserve form values and do not submit the form. Keep this visual variation out of native administration and lesson media surfaces unless explicitly requested.

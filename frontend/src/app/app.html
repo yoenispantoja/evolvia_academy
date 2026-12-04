@@ -21,8 +21,9 @@
           routerLink="/dashboard"
           routerLinkActive="text-primary"
           class="inline-flex min-h-11 items-center font-semibold"
-          >My learning</a
-        ><span class="hidden text-muted lg:block">{{ user.name }}</span
+          ><app-icon name="book" class="size-5" />My learning</a
+        ><span class="header-account hidden lg:inline-flex"
+          ><app-icon name="user" class="size-4" />{{ user.name }}</span
         ><button class="button-quiet" (click)="signOut()" [disabled]="signingOut()">
           <app-icon name="logout" class="size-4" /><span>Sign out</span>
         </button>

@@ -26,6 +26,19 @@ describe('Applicant registration', () => {
       password: 'GoodPassword123!',
       password_confirmation: 'DifferentPassword123!',
     });
+    fixture.detectChanges();
+    const reveal: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '[aria-controls="password"]',
+    );
+    reveal.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#password').type).toBe('text');
+    expect(fixture.nativeElement.querySelector('#confirmation').type).toBe('password');
+    expect(reveal.type).toBe('button');
+    reveal.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#password').type).toBe('password');
+    expect(page.form.controls.password.value).toBe('GoodPassword123!');
     await page.submit();
     fixture.detectChanges();
     expect(authenticate).not.toHaveBeenCalled();

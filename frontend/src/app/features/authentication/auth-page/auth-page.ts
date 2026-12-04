@@ -27,6 +27,8 @@ export class AuthPage {
           ? 'Choose a new password'
           : 'Sign in';
   readonly busy = signal(false);
+  readonly showPassword = signal(false);
+  readonly showConfirmation = signal(false);
   readonly error = signal('');
   readonly message = signal('');
   readonly form = inject(FormBuilder).nonNullable.group({

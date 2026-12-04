@@ -560,3 +560,317 @@
     scroll-behavior: auto !important;
   }
 }
+/* Portal refresh: alternating learning surfaces. */
+@layer components {
+  .app-navigation > a {
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    background: var(--ev-purple-soft);
+    color: var(--ev-purple);
+  }
+  .header-account {
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ev-muted);
+  }
+  .app-navigation {
+    gap: 1rem;
+  }
+  .password-field {
+    position: relative;
+  }
+  .password-field .field {
+    padding-right: 3.25rem;
+  }
+  .password-toggle {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    bottom: 3px;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    color: var(--ev-muted);
+    cursor: pointer;
+  }
+  .password-toggle:hover {
+    background: var(--ev-purple-soft);
+    color: var(--ev-purple);
+  }
+  .learning-dashboard {
+    padding-top: 1.75rem;
+  }
+  .learning-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background: #edf5f1;
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    min-height: 220px;
+  }
+  .learning-welcome .page-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+  .welcome-person {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-size: var(--ev-type-ui);
+    color: #36594e;
+  }
+  .welcome-illustration {
+    width: 290px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .learning-feature {
+    background: var(--ev-plum);
+    color: white;
+    padding: 2.5rem;
+    border: 0;
+    border-radius: 12px;
+    gap: 3rem;
+  }
+  .learning-feature .text-muted,
+  .learning-feature .metadata {
+    color: #e1d7ec;
+  }
+  .learning-feature .text-primary {
+    color: #cab5eb;
+  }
+  .learning-feature .button-primary {
+    background: #e8bc78;
+    color: #30203f;
+  }
+  .learning-feature .button-primary:hover {
+    background: #f4cd94;
+  }
+  .learning-feature .button-quiet {
+    color: white;
+    border: 1px solid #94809f;
+  }
+  .learning-feature .button-quiet:hover {
+    background: #493154;
+  }
+  .learning-feature :focus-visible {
+    outline-color: #f4cd94;
+  }
+  .learning-feature aside {
+    padding: 1.75rem;
+    background: #453151;
+    border-radius: 8px;
+  }
+  .learning-feature progress {
+    --ev-purple: #9de0c9;
+    --ev-line: #6b5577;
+  }
+  .learning-feature progress::-webkit-progress-value {
+    background: #9de0c9;
+  }
+  .learning-feature progress::-webkit-progress-bar {
+    background: #6b5577;
+  }
+  .learning-feature progress::-moz-progress-bar {
+    background: #9de0c9;
+  }
+  .learning-dashboard .program-list {
+    margin-top: 1.5rem;
+    padding: 2rem 2.5rem;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--ev-line);
+  }
+  .learning-dashboard .program-list-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .program-intro {
+    padding: 2rem 2.5rem;
+    background: var(--ev-plum);
+    color: white;
+    border-radius: 12px;
+  }
+  .program-intro .text-muted,
+  .program-intro .metadata {
+    color: #e1d7ec;
+  }
+  .module-section:nth-of-type(even) {
+    background: #f0f5f2;
+    padding: 1.25rem;
+    border-radius: 8px;
+  }
+  .auth-layout {
+    gap: 4rem;
+    padding-block: 2.5rem;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: stretch;
+  }
+  .auth-context {
+    max-width: none;
+    padding: 2.5rem;
+    background: var(--ev-plum);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .auth-context h2 {
+    font-size: 1.75rem;
+  }
+  .auth-context p {
+    color: #e1d7ec;
+    margin-top: 1rem;
+  }
+  .auth-context .text-primary {
+    color: #9de0c9;
+  }
+  .auth-context-note {
+    border-color: #6b5577;
+    padding-top: 1rem;
+  }
+  .auth-points {
+    margin-top: 1.5rem;
+    gap: 0.75rem;
+  }
+  .auth-illustration {
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    align-self: center;
+    margin-bottom: 1.5rem;
+  }
+  .auth-form {
+    align-self: center;
+    padding-block: 1.5rem;
+  }
+}
+@media (max-width: 1023px) {
+  .learning-feature {
+    gap: 1.5rem;
+    padding: 1.75rem;
+    grid-template-columns: minmax(0, 1.3fr) minmax(13rem, 0.7fr);
+  }
+  .learning-feature aside {
+    padding: 1.25rem;
+  }
+  .learning-welcome {
+    padding: 1.5rem 1.75rem;
+  }
+  .welcome-illustration {
+    width: 230px;
+  }
+  .auth-layout {
+    gap: 2rem;
+  }
+  .auth-context {
+    padding: 1.75rem;
+  }
+  .auth-illustration {
+    max-width: 270px;
+  }
+}
+@media (max-width: 767px) {
+  .learning-dashboard {
+    padding-top: 1rem;
+  }
+  .learning-welcome {
+    gap: 0.75rem;
+    padding: 1.5rem;
+    min-height: 0;
+    align-items: center;
+  }
+  .learning-welcome > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .learning-welcome .page-title {
+    font-size: 1.5rem;
+  }
+  .learning-welcome .text-muted {
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .welcome-illustration {
+    width: 115px;
+  }
+  .welcome-person {
+    font-size: 0.8125rem;
+    margin-top: 1rem;
+  }
+  .learning-feature {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+  .learning-feature aside {
+    padding: 1.25rem;
+  }
+  .learning-dashboard .program-list {
+    padding: 1.5rem;
+  }
+  .program-intro {
+    padding: 1.5rem;
+  }
+  .auth-layout {
+    display: block;
+    padding-block: 1rem;
+  }
+  .auth-context {
+    display: none;
+  }
+  .auth-form {
+    padding-block: 1rem;
+  }
+  .app-navigation {
+    gap: 0.5rem;
+  }
+  .app-navigation > a {
+    padding: 0.5rem 0.65rem;
+  }
+}
+@media (max-width: 420px) {
+  .welcome-illustration {
+    width: 100px;
+  }
+  .learning-welcome {
+    padding: 1.25rem;
+    gap: 0.5rem;
+  }
+  .learning-feature .button-quiet {
+    margin-left: 0;
+  }
+  .learning-feature .button-primary {
+    margin-right: 0.5rem;
+  }
+}
+.learning-feature .text-muted,
+.learning-feature .metadata,
+.program-intro .text-muted,
+.program-intro .metadata {
+  color: #e1d7ec;
+}
+.learning-feature .text-primary {
+  color: #cab5eb;
+}
+.auth-context .text-primary {
+  color: #9de0c9;
+}
+@media (max-width: 767px) {
+  .learning-dashboard .program-list-row {
+    grid-template-columns: 1fr;
+  }
+  .learning-dashboard .program-list-row .button-quiet {
+    justify-self: start;
+    padding-left: 0;
+  }
+  .learning-feature .button-quiet {
+    margin-top: 0.75rem;
+  }
+}
