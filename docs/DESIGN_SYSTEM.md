@@ -46,3 +46,5 @@ User-approved direction on 2026-12-04 adds alternating mint, plum and white port
 ## Shared page grid
 
 All portal routes now use the same 80rem outer container and responsive --ev-page-gutter (20px to 32px), including header, footer, authentication and lesson workspace. --ev-page-space sets the page's vertical padding (32px desktop, 24px mobile). The previous 100rem workspace exception is removed. Internal reading/form widths remain purpose-specific. Alternating module sections use equal padding so their headings align regardless of background color.
+
+Administration shell follow-up: the authenticated topbar shares the plum sidebar background, with white/pale branding and a white logo backing. Keep the public admin login brand unchanged. Set padding on .fi-page-header-main-ctn only (20px desktop / 16px mobile); .fi-page adds no second vertical padding. Breadcrumb bottom spacing is 6px and content row gap 20px desktop / 16px mobile.

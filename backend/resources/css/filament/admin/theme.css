@@ -69,3 +69,14 @@ academy-pdf-preview canvas{display:block;width:100%;height:auto}academy-pdf-prev
 academy-pdf-preview summary{cursor:pointer;color:var(--ev-purple);padding:.75rem 0;font-size:var(--ev-type-ui)}
 academy-pdf-preview details p{line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
 .fi-ta-placeholder{color:var(--ev-muted)}
+/* One continuous administration shell, with compact page entry spacing. */
+.fi-topbar{background:var(--ev-plum);border-bottom-color:#493653;box-shadow:none;--tw-ring-color:transparent}
+.fi-topbar .academy-brand strong{color:#fff}.fi-topbar .academy-brand small{color:#ded3e8}
+.fi-topbar .academy-brand img{background:white;border-radius:4px;padding:3px;height:2.8rem}
+.fi-topbar-open-sidebar-btn,.fi-topbar-close-sidebar-btn{color:#ede7f2}
+.fi-topbar-open-sidebar-btn:hover,.fi-topbar-close-sidebar-btn:hover{background:#493653}
+.fi-topbar :focus-visible{outline-color:#e8bc78}
+.fi-page{padding-block:0}
+.fi-page-header-main-ctn{padding-block:1.25rem 1.5rem;row-gap:1.25rem}
+.fi-header .fi-breadcrumbs{margin-bottom:.375rem}
+@media(max-width:767px){.fi-page{padding-block:0}.fi-page-header-main-ctn{padding-top:1rem;row-gap:1rem}}
