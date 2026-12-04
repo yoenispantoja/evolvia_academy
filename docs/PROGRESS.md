@@ -64,3 +64,13 @@ Reproduced /user and /admin/user returning 404 while the administrator could ren
 Copied the corporate favicon ICO, PNG sizes, Apple icon and Android icons into both apps; added manifest/head links including the Filament login. Corporate originals are unchanged and ICO hashes match. Corrected an invalid literal-brace ignore pattern discovered by rg.
 
 Validation: full backend suite 29 passed / 158 assertions; Pint passed; Angular production build passed. Chromium verified student denial, successful account switch/admin login, /user redirect to People, portal/admin icon URLs returning 200 and zero axe violations on the mobile 403. Shared error layout checked at all six prescribed viewport sizes without horizontal overflow (404 matrix, plus desktop/mobile 403). Existing placeholder root-response test updated for the intentional redirect. Earlier test runs caught the blocked Filament logout and old root-200 expectation before correction.
+
+## Embedded material previews and developer credit — 2026-12-04
+
+Library previews now open a native Filament modal rather than a new tab. Video pause-on-close was verified; PDF uses local PDF.js 6.5.438 with a bundled worker, page text alternatives, error reporting and the existing 100-page viewer limit. Lazy loading keeps the PDF renderer out of initial page execution. Private preview authorization remains server-enforced; previews do not update learning progress. Static Word/PowerPoint exports remain PDF-only; automated Office conversion is not implemented.
+
+Added the requested Developed by ManinHood / copyright / automatic current year footer to the portal (including lessons), Filament authenticated/login pages and backend error pages. No unprovided developer URL or legal ownership details were invented.
+
+Validation: real Chromium video playback, pause-on-close, three PDF pages, keyboard Enter/Escape and same-tab listing preservation succeeded. Six viewport PDF modal matrix states show no horizontal page overflow and zero axe violations after fixing material-table placeholder contrast and its empty Actions column heading. Footer copy verified in both apps. Regression test checks mounted private PDF modal, staff access and student denial. Before-state behavior was a new-tab link in MaterialsTable; no fresh before screenshot was captured for that behavior.
+
+Final checks: backend 30 tests / 161 assertions and Pint passed; frontend 13 tests and production build passed; Filament build passed. Vite reports a >500 kB lazy PDF library chunk warning (PDF.js is loaded only when opening a PDF preview). No conversion service or paid dependency was activated.

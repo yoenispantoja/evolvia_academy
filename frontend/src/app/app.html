@@ -34,10 +34,12 @@
   <p role="alert" class="feedback-error mx-auto my-3 w-full max-w-5xl">{{ appError() }}</p>
 }
 <main id="main" tabindex="-1" class="flex-1 outline-none"><router-outlet /></main>
-@if (!isWorkspace()) {
-  <footer
-    class="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-2 border-t border-line px-5 py-5 text-xs text-muted sm:px-8"
+<footer
+  class="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-2 border-t border-line px-5 py-5 text-xs text-muted sm:px-8"
+>
+  <span>Evolvia ABA Services</span
+  ><span
+    >Developed by <strong>ManinHood</strong> &middot; &copy; {{ currentYear }} ManinHood. All rights
+    reserved.</span
   >
-    <span>Evolvia ABA Services</span><span>Internal professional training</span>
-  </footer>
-}
+</footer>

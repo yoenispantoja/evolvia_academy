@@ -32,5 +32,6 @@
         @endauth
     </nav>
 </main>
+@include('filament.footer')
 </body>
 </html>

@@ -32,6 +32,8 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Evolvia Academy')
             ->favicon(asset('favicon.ico'))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.favicons'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.material-preview-assets'))
+            ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.footer'))
             ->brandLogo(fn () => view('filament.brand'))
             ->brandLogoHeight('3rem')
             ->maxContentWidth('full')

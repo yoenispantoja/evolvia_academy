@@ -36,3 +36,9 @@ User requested production protection against redistribution. Proposed architectu
 - Audit suspicious access and watermark playback to deter sharing. A browser overlay alone is removable and is not equivalent to forensic watermarking.
 
 S3 is private object storage. CloudFront can enforce signed delivery and block direct access to an S3 origin; those controls alone are not video DRM. DRM cannot guarantee prevention of every capture or external-camera recording. No paid service has been activated.
+
+## Staff previews and publication formats — 2026-12-04
+
+Material library Preview opens a native Filament modal on the same listing. Videos use private authenticated playback and pause when the modal closes. PDFs render with locally bundled PDF.js and a local worker, including per-page text extraction, a 100-page limit and an accessible loading/error status. Modal previews do not create academic sessions or count toward a student's learning objectives. Existing student lessons remain in their integrated workspace. Originals are not sent to public Office/Google viewers. This remains private delivery, not DRM.
+
+Publication recommendation: accept PDF for static instructional documents/slides and MP4/WebM for motion/narration. Authors should keep editable .doc/.docx/.ppt/.pptx originals separately and export the publication copy. Office upload/conversion is not implemented or enabled by this change. PDF export must be checked for readable text, links, fonts and accessibility; animated or narrated presentations should be exported to video rather than flattened PDF. If automated conversion is added later, use an isolated private conversion process, validate the result and publish an immutable converted resource. Do not expose source files through public conversion services.
