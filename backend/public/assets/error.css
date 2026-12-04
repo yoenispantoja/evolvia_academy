@@ -1,0 +1,8 @@
+:root{font-family:Poppins,system-ui,sans-serif;color:#2b2234;background:#faf9fb;line-height:1.6}
+*{box-sizing:border-box}body{margin:0}main{max-width:48rem;margin:8vh auto;padding:2rem}
+.brand{display:inline-flex;align-items:center;gap:.75rem;font-weight:600;text-decoration:none}.brand img{width:3rem;height:3rem;object-fit:contain}
+.code{margin:3rem 0 .5rem;color:#615968}h1{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:clamp(1.75rem,5vw,2.25rem);line-height:1.25;margin:.5rem 0 1rem}
+p{max-width:65ch}nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2rem}form{margin:0}
+a{color:#5b2f91}button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;border:1px solid #5b2f91;border-radius:6px;background:#5b2f91;color:white;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.secondary{background:transparent;color:#5b2f91}nav>a:not(.button){padding:.65rem 0}a:focus-visible,button:focus-visible{outline:2px solid #5b2f91;outline-offset:4px}
+@media(max-width:480px){main{margin:2vh auto;padding:1.25rem}nav{align-items:flex-start;flex-direction:column}}

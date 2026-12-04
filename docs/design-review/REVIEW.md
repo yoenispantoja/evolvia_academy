@@ -38,3 +38,11 @@ Axe requires manual video-caption review. The synthetic demonstration clip conta
 The redesign preserves server-owned progress and access checks. It does not activate DRM or a streaming provider. Assessments, certificates and profile editing remain separate product work; no placeholder destinations were added.
 
 Validation runtime: use `php` from PATH (D:/xampp/php-8.2.35/php.exe), the same runtime as the local server. An extra check with D:/xampp2/php/php.exe failed because that separate runtime lacks intl; rerunning the complete suite with the configured PHP passed all 25 tests / 131 assertions. No machine-wide PHP configuration was changed.
+
+## Backend recovery follow-up — 2026-12-04
+
+Reproduced canonical administrator People pages working, singular entry points returning 404, and a student session blocked from Filament logout by panel authorization. Added explicit entry redirects and a CSRF-protected account-switch POST that invalidates the session without bypassing resource policies. Recovery links use canonical routes instead of browser history. The exact original user account/URL remains unconfirmed.
+
+New evidence: [restricted desktop](after/backend-403-desktop.png), [restricted mobile](after/backend-403-mobile.png), [missing page mobile](after/backend-404-mobile.png). Reviewed the shared 404 layout at six prescribed sizes without overflow; 403 checked desktop/mobile and axe found no violations. Real browser completed student-to-admin account switching. Corporate favicon bytes match the reference and both app heads/assets were checked. No baseline error screenshot was captured before the fix; initial HTTP statuses were recorded during diagnosis.
+
+Backend 29 tests / 158 assertions, Pint and frontend production build passed. This follow-up adds recovery behavior and icons; permissions remain unchanged.

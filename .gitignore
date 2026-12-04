@@ -8,7 +8,7 @@
 /.playwright-cli/
 /output/
 # Local tooling artifacts and database snapshots
-/({tag
+/[(][{]tag
 *.sql
 *.sqlite
 *.sqlite3

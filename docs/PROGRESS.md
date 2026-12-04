@@ -56,3 +56,11 @@ The learning workspace and private materials already exist; the older recommenda
 ## Repository synchronization — 2026-12-03
 
 Initialized the project repository on main and configured origin as https://github.com/yoenispantoja/evolvia_academy.git with explicit user authorization. Initial publication includes application source, migrations, tests, lockfiles, design tooling configuration and review evidence. Environment secrets, local access credentials, private uploads, generated builds, dependencies, caches and database snapshots are excluded. Existing build/test results are recorded in design-review/REVIEW.md; this publication changes repository metadata and ignore rules only.
+
+## Backend navigation and corporate icons — 2026-12-04
+
+Reproduced /user and /admin/user returning 404 while the administrator could render /admin/users and edit a user. Added narrow redirects to canonical /admin/users and redirected the backend root to /admin. Existing role policies remain enforced. Reproduced a student session denied both admin pages and Filament's own logout route; added a CSRF-protected POST /switch-account endpoint outside Filament's panel-authorization middleware, invalidating the session and returning to staff login. Custom 403/404 pages provide explicit safe navigation rather than history-dependent recovery. The user's exact original account/URL is still unconfirmed; these are the reproduced cases.
+
+Copied the corporate favicon ICO, PNG sizes, Apple icon and Android icons into both apps; added manifest/head links including the Filament login. Corporate originals are unchanged and ICO hashes match. Corrected an invalid literal-brace ignore pattern discovered by rg.
+
+Validation: full backend suite 29 passed / 158 assertions; Pint passed; Angular production build passed. Chromium verified student denial, successful account switch/admin login, /user redirect to People, portal/admin icon URLs returning 200 and zero axe violations on the mobile 403. Shared error layout checked at all six prescribed viewport sizes without horizontal overflow (404 matrix, plus desktop/mobile 403). Existing placeholder root-response test updated for the intentional redirect. Earlier test runs caught the blocked Filament logout and old root-200 expectation before correction.
